@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Primitives ---
+    function isValidId(id) { 
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { 
+      return request.resource.data; 
+    }
+    
+    function existing() { 
+      return resource.data; 
+    }
+
+    function isUserValid(data) {
+      return data.name is string && data.name.size() >= 2 && data.name.size() <= 64
+          && data.username is string && data.username.size() >= 2 && data.username.size() <= 32
+          && data.points is int && data.points >= 0;
+    }
+
+    function isPredictionValid(data) {
+      return data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128
+          && data.groupMatches is map
+          && data.knockoutWinners is map;
+    }
+
+    // --- Users Collection Rules ---
+    match /users/{userId} {
+      allow read: if true; // Allow public reading for the leaderboard
+      
+      allow create: if isValidId(userId) 
+                    && userId == incoming().username 
+                    && isUserValid(incoming());
+      
+      allow update: if isValidId(userId) 
+                    && isUserValid(incoming())
+                    && incoming().username == existing().username 
+                    && incoming().name == existing().name
+                    && incoming().createdAt == existing().createdAt; // Prevent spoofing and renaming
+    }
+
+    // --- Predictions Collection Rules ---
+    match /predictions/{userId} {
+      allow read: if true; // Allow sharing predictions
+      
+      allow create: if isValidId(userId) 
+                    && userId == incoming().userId
+                    && isPredictionValid(incoming());
+                    
+      allow update: if isValidId(userId) 
+                    && incoming().userId == existing().userId
+                    && isPredictionValid(incoming());
+    }
+  }
+}

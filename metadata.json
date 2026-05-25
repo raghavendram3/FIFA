@@ -1,0 +1,6 @@
+{
+  "name": "FIFA 2026 World Cup Predictor",
+  "description": "Interactive predictor application for the dynamic matches and brackets of the FIFA 2026 World Cup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

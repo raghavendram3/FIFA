@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile with prediction stats",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The display name of the user"
+        },
+        "username": {
+          "type": "string",
+          "description": "The unique username of the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user registered"
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total points accumulated from predictions"
+        }
+      },
+      "required": ["name", "username", "createdAt", "points"]
+    },
+    "predictions": {
+      "title": "Predictions",
+      "description": "User's predictions for matches and brackets",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this prediction"
+        },
+        "groupMatches": {
+          "type": "object",
+          "description": "The predicted scores for group stage matches"
+        },
+        "knockoutWinners": {
+          "type": "object",
+          "description": "The predicted winners for knockout stages"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the predictions were last updated"
+        }
+      },
+      "required": ["userId", "groupMatches", "knockoutWinners", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User account profiling"
+    },
+    "/predictions/{userId}": {
+      "schema": "predictions",
+      "description": "User's match predictions"
+    }
+  }
+}

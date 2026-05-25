@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bento-bg: #050B14;
+  --color-bento-green: #00E676;
+  --color-bento-cyan: #00A5CF;
+  --color-bento-card: rgba(255, 255, 255, 0.05);
+  --color-bento-card-border: rgba(255, 255, 255, 0.1);
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom Bento Utilities and glass containers */
+.bento-glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+}
+
+.bento-solid-card {
+  background: linear-gradient(135deg, #101928 0%, #0A111F 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+}
+
+.bento-cyan-card {
+  background: #00A5CF;
+  color: #050B14;
+  border-radius: 32px;
+}
+
+.bento-emerald-card {
+  background: linear-gradient(135deg, #006241 0%, #004D32 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 32px;
+}
+
+.bento-neon-button {
+  background: #00E676;
+  color: #050B14;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-neon-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 230, 118, 0.3);
+}
+
+.bento-glass-button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.bento-glass-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom scrollbar behavior */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
