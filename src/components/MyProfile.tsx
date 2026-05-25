@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { User, Copy, Check, Calendar, Award, Share2, LogOut, CheckSquare } from 'lucide-react';
+import { Copy, Check, Calendar, Share2, LogOut, CheckSquare } from 'lucide-react';
 import { UserProfile, Match, Team } from '../types';
 import { TEAMS } from '../data/tournamentData';
 

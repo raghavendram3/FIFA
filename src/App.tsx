@@ -8,13 +8,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   Trophy, 
   Calendar, 
-  Share2, 
-  Award, 
+  Award,
   User, 
   Activity, 
-  Shield, 
-  ChevronRight, 
-  Loader2 
+  Loader2
 } from 'lucide-react';
 
 import { Team, Match, UserProfile, PredictionState } from './types';
@@ -32,7 +29,7 @@ export default function App() {
   // --- Core Client States ---
   const [currentUser, setCurrentUser] = useState<UserProfile | undefined>(undefined);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab ] = useState<'groups' | 'bracket' | 'live-center' | 'leaderboard' | 'profile'>('groups');
+  const [activeTab, setActiveTab] = useState<'groups' | 'bracket' | 'live-center' | 'leaderboard' | 'profile'>('groups');
 
   const [matches, setMatches] = useState<Match[]>([]);
   const [predictions, setPredictions] = useState<{ [matchId: string]: { homeScore: number; awayScore: number } }>({});
@@ -246,7 +243,7 @@ export default function App() {
               <span className="text-[10px] text-white/50 font-mono">@{currentUser.username}</span>
             </div>
             
-            <div 
+            <button
               onClick={() => setActiveTab('profile')}
               className="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition cursor-pointer"
             >
@@ -256,7 +253,7 @@ export default function App() {
               <span className="text-xs font-mono font-black text-[#00E676]">
                 {currentUser.points} <span className="text-[10px] text-white/40 font-medium font-sans">PTS</span>
               </span>
-            </div>
+            </button>
           </div>
         </div>
       </header>

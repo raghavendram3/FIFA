@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Trophy, HelpCircle, ChevronRight, Lock, CheckCircle } from 'lucide-react';
+import { Trophy, HelpCircle, Lock, CheckCircle } from 'lucide-react';
 import { Team, Match, PredictionState } from '../types';
 import { TEAMS, GROUPS } from '../data/tournamentData';
 
@@ -59,7 +59,7 @@ export default function KnockoutStage({
           const teamRanks: { [key: string]: number } = {
             arg: 10, fra: 9, esp: 9, eng: 9, bra: 9, bel: 8, por: 8, ned: 8, ita: 8, ger: 8,
             uru: 7, col: 7, cro: 7, jpn: 7, usa: 7, mex: 6, can: 6, mar: 8, sui: 6, swe: 6,
-            den: 6, sen: 6, ukr: 6, ecu: 5, sco: 5, pol: 5, nga: 5, civ: 5, KSA: 4, kor: 5
+            den: 6, sen: 6, ukr: 6, ecu: 5, sco: 5, pol: 5, nga: 5, civ: 5, ksa: 4, kor: 5
           };
           const r1 = teamRanks[m.homeTeam.id] || 3;
           const r2 = teamRanks[m.awayTeam.id] || 3;

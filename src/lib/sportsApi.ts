@@ -1,4 +1,4 @@
-import { Team, Match, UserProfile } from '../types';
+import { Team, Match, UserProfile, GroupTable } from '../types';
 import { generateGroupMatches, TEAMS } from '../data/tournamentData';
 
 export interface OfficialMatch {
@@ -126,7 +126,7 @@ export function calculateOfficialStandings(groupLetter: string, officialMatches:
   const groupTeams = TEAMS.filter((t) => t.group === groupLetter);
   const groupM = officialMatches.filter((m) => m.group === groupLetter);
 
-  const table: { [teamId: string]: any } = {};
+  const table: GroupTable = {};
 
   // Initialize
   groupTeams.forEach((t) => {
@@ -177,7 +177,7 @@ export function calculateOfficialStandings(groupLetter: string, officialMatches:
     }
   });
 
-  return Object.values(table).sort((a: any, b: any) => {
+  return Object.values(table).sort((a, b) => {
     if (b.points !== a.points) return b.points - a.points;
     if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
     if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
